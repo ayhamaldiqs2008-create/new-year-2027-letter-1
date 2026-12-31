@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى نور — رسالة العام الجديد 2027 من أيهم</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Arabic Romantic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-1: #16071d;
+      --bg-2: #2b0c2e;
+      --bg-3: #12091c;
+      --accent: #f472b6;
+      --accent-2: #fbbf24;
+      --rose-deep: #9f1239;
+      --glass: rgba(255, 244, 248, 0.08);
+      --glass-border: rgba(255, 215, 232, 0.22);
+    }
+
+    /* Palettes */
+    body[data-theme="plum"] {
+      --bg-1: #16071d;
+      --bg-2: #310d35;
+      --bg-3: #0f0718;
+      --accent: #f472b6;
+      --accent-2: #fbbf24;
+      --rose-deep: #9f1239;
+    }
+
+    body[data-theme="velvet"] {
+      --bg-1: #240712;
+      --bg-2: #4c0f24;
+      --bg-3: #17050c;
+      --accent: #fb7185;
+      --accent-2: #fde68a;
+      --rose-deep: #881337;
+    }
+
+    body[data-theme="gold"] {
+      --bg-1: #131126;
+      --bg-2: #2b1838;
+      --bg-3: #0a0914;
+      --accent: #f59e0b;
+      --accent-2: #fef08a;
+      --rose-deep: #be123c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Tajawal', sans-serif;
+      background: radial-gradient(circle at 20% 15%, var(--bg-2), var(--bg-1) 55%, var(--bg-3) 100%);
+      color: #fff6fa;
+      transition: background 0.9s ease;
+    }
+
+    .font-serif-ar {
+      font-family: 'Amiri', serif;
+    }
+
+    .font-ruqaa {
+      font-family: 'Aref Ruqaa', serif;
+    }
+
+    /* Ambient Canvas Layer */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Dense Floral Corner Frames */
+    .floral-frame {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .rose-cluster {
+      position: absolute;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45));
+      animation: breathe 7s ease-in-out infinite;
+    }
+
+    .rose-cluster.tl { top: -48px; right: -48px; transform-origin: top right; animation-delay: 0s; }
+    .rose-cluster.tr { top: -54px; left: -54px; transform: scaleX(-1); transform-origin: top left; animation-delay: -1.8s; }
+    .rose-cluster.bl { bottom: -56px; right: -44px; transform-origin: bottom right; animation-delay: -3.2s; }
+    .rose-cluster.br { bottom: -60px; left: -50px; transform: scaleX(-1); transform-origin: bottom left; animation-delay: -5s; }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.045) rotate(1.4deg); }
+    }
+
+    .rose-cluster.tr, .rose-cluster.br {
+      animation-name: breatheFlip;
+    }
+
+    @keyframes breatheFlip {
+      0%, 100% { transform: scaleX(-1) scale(1) rotate(0deg); }
+      50% { transform: scaleX(-1) scale(1.045) rotate(1.4deg); }
+    }
+
+    /* Scenes Container */
+    .scenes-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5.2rem 1.1rem 6rem;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(28px) scale(0.97);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.75s;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(244, 114, 182, 0.45) transparent;
+    }
+
+    .scene.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Glass Panels */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(255, 245, 250, 0.12), rgba(34, 8, 36, 0.62));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border-radius: 2rem;
+    }
+
+    /* Envelope Styling */
+    .envelope-wrap {
+      position: relative;
+      width: min(410px, 90vw);
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrap:hover {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    .wax-seal {
+      box-shadow:
+        0 8px 24px rgba(159, 18, 57, 0.65),
+        inset 0 2px 5px rgba(255, 220, 230, 0.45);
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-wrap:hover .wax-seal {
+      transform: scale(1.08) rotate(-6deg);
+    }
+
+    /* Letter Lines Reveal */
+    .letter-line {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .scene.active .letter-line.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Vow Cards */
+    .vow-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.65rem;
+      background: linear-gradient(160deg, rgba(255, 240, 246, 0.12), rgba(20, 6, 26, 0.72));
+      border: 1px solid rgba(255, 210, 230, 0.22);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .vow-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 20px 45px rgba(244, 114, 182, 0.22);
+    }
+
+    /* Garden Canvas */
+    #garden-canvas {
+      width: 100%;
+      height: min(430px, 54vh);
+      border-radius: 1.65rem;
+      background: radial-gradient(circle at 50% 45%, rgba(244, 114, 182, 0.14), rgba(15, 5, 24, 0.78));
+      border: 1px solid rgba(255, 214, 232, 0.25);
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    /* Floating Toast */
+    .toast-msg {
+      position: fixed;
+      top: 4.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Gold Shimmer Button */
+    .btn-royal {
+      background: linear-gradient(135deg, #be123c 0%, #db2777 52%, #f59e0b 125%);
+      box-shadow: 0 12px 30px rgba(219, 39, 119, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-royal:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.08);
+      box-shadow: 0 16px 38px rgba(245, 158, 11, 0.38);
+    }
+
+    .btn-royal:active {
+      transform: scale(0.98);
+    }
+
+    /* Bottom Nav Dots */
+    .nav-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.32);
+      transition: all 0.35s ease;
+    }
+
+    .nav-dot.active {
+      width: 30px;
+      background: linear-gradient(90deg, #f472b6, #fbbf24);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.75);
+    }
+
+    /* Animated Equalizer Bars for Audio Engine */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #fef08a, #f472b6);
+      transition: height 0.2s ease, opacity 0.25s ease;
+      opacity: 0.45;
+    }
+
+    .eq-bars.playing .eq-bar {
+      opacity: 1;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+
+    .eq-bars.playing .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+    .eq-bars.playing .eq-bar:nth-child(3) { animation-delay: 0.36s; }
+    .eq-bars.playing .eq-bar:nth-child(4) { animation-delay: 0.54s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* Range Slider Polish */
+    .audio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 68px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .audio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fde68a, #f472b6);
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .rose-cluster {
+        transform: scale(0.66);
+      }
+      .rose-cluster.tr, .rose-cluster.br {
+        transform: scaleX(-0.66) scaleY(0.66);
+      }
+    }
+  </style>
+</head>
+<body data-theme="plum">
+
+  <!-- Background Particle / Petal / Firework Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Dense Layered SVG Roses & Botanical Framing -->
+  <div class="floral-frame" aria-hidden="true">
+    <!-- Top Right (RTL start) -->
+    <svg class="rose-cluster tl w-64 h-64 sm:w-80 sm:h-80" viewBox="0 0 360 360">
+      <defs>
+        <radialGradient id="rCrimson" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fda4af" />
+          <stop offset="35%" stop-color="#e11d48" />
+          <stop offset="78%" stop-color="#881337" />
+          <stop offset="100%" stop-color="#4c0519" />
+        </radialGradient>
+        <radialGradient id="rBlush" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff1f2" />
+          <stop offset="40%" stop-color="#f472b6" />
+          <stop offset="85%" stop-color="#9d174d" />
+          <stop offset="100%" stop-color="#500724" />
+        </radialGradient>
+        <radialGradient id="rGoldRose" cx="35%" cy="30%" r="72%">
+          <stop offset="0%" stop-color="#fef9c3" />
+          <stop offset="45%" stop-color="#fb7185" />
+          <stop offset="85%" stop-color="#be123c" />
+          <stop offset="100%" stop-color="#4c0519" />
+        </radialGradient>
+        <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#34d399" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#064e3b" stop-opacity="0.92" />
+        </linearGradient>
+      </defs>
+      <!-- Leaves -->
+      <ellipse cx="145" cy="68" rx="68" ry="22" transform="rotate(-22 145 68)" fill="url(#leafGrad)" />
+      <ellipse cx="64" cy="175" rx="74" ry="24" transform="rotate(68 64 175)" fill="url(#leafGrad)" />
+      <ellipse cx="220" cy="135" rx="58" ry="18" transform="rotate(28 220 135)" fill="url(#leafGrad)" />
+      <!-- Large Hero Rose -->
+      <g transform="translate(88, 86)">
+        <circle r="68" fill="url(#rCrimson)" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.5" />
+        <path d="M-42,-18 C-54,-52 6,-68 38,-36 C56,-12 36,38 0,44 C-34,48 -56,16 -42,-18 Z" fill="url(#rBlush)" opacity="0.88" />
+        <path d="M-26,-12 C-30,-38 14,-44 26,-14 C34,12 10,30 -12,24 C-28,18 -32,2 -26,-12 Z" fill="#9f1239" />
+        <path d="M-12,-6 C-6,-22 16,-18 16,2 C16,16 -4,20 -12,8 Z" fill="#fda4af" opacity="0.85" />
+      </g>
+      <!-- Secondary Peony -->
+      <g transform="translate(215, 68) scale(0.76)">
+        <circle r="62" fill="url(#rGoldRose)" stroke="#fde68a" stroke-opacity="0.4" stroke-width="1.5" />
+        <circle r="40" fill="#be123c" opacity="0.7" />
+        <circle r="20" fill="#fbcfe8" opacity="0.8" />
+      </g>
+      <!-- Lower Rose -->
+      <g transform="translate(76, 212) scale(0.72)">
+        <circle r="64" fill="url(#rBlush)" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.5" />
+        <circle r="38" fill="#881337" opacity="0.75" />
+        <circle r="18" fill="#ffe4e6" opacity="0.82" />
+      </g>
+    </svg>
+
+    <!-- Top Left -->
+    <svg class="rose-cluster tr w-64 h-64 sm:w-80 sm:h-80" viewBox="0 0 360 360">
+      <use href="#leafGrad" />
+      <ellipse cx="148" cy="70" rx="68" ry="22" transform="rotate(-20 148 70)" fill="url(#leafGrad)" />
+      <ellipse cx="66" cy="176" rx="72" ry="23" transform="rotate(66 66 176)" fill="url(#leafGrad)" />
+      <g transform="translate(92, 92)">
+        <circle r="66" fill="url(#rBlush)" stroke="#fde68a" stroke-opacity="0.38" stroke-width="1.5" />
+        <circle r="42" fill="#9d174d" opacity="0.78" />
+        <circle r="21" fill="#fce7f3" opacity="0.85" />
+      </g>
+      <g transform="translate(205, 76) scale(0.68)">
+        <circle r="60" fill="url(#rCrimson)" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.5" />
+        <circle r="32" fill="#fda4af" opacity="0.65" />
+      </g>
+    </svg>
+
+    <!-- Bottom Right -->
+    <svg class="rose-cluster bl w-72 h-72 sm:w-96 sm:h-96" viewBox="0 0 380 380">
+      <ellipse cx="165" cy="308" rx="82" ry="24" transform="rotate(14 165 308)" fill="url(#leafGrad)" />
+      <ellipse cx="78" cy="212" rx="78" ry="24" transform="rotate(-68 78 212)" fill="url(#leafGrad)" />
+      <g transform="translate(105, 275)">
+        <circle r="78" fill="url(#rCrimson)" stroke="#fbbf24" stroke-opacity="0.4" stroke-width="1.6" />
+        <circle r="52" fill="#be123c" opacity="0.8" />
+        <circle r="26" fill="#fecdd3" opacity="0.88" />
+      </g>
+      <g transform="translate(238, 294) scale(0.74)">
+        <circle r="68" fill="url(#rGoldRose)" stroke="#fde68a" stroke-opacity="0.42" stroke-width="1.5" />
+        <circle r="34" fill="#881337" opacity="0.78" />
+      </g>
+      <g transform="translate(88, 162) scale(0.62)">
+        <circle r="62" fill="url(#rBlush)" stroke="#fbbf24" stroke-opacity="0.3" stroke-width="1.5" />
+      </g>
+    </svg>
+
+    <!-- Bottom Left -->
+    <svg class="rose-cluster br w-72 h-72 sm:w-96 sm:h-96" viewBox="0 0 380 380">
+      <ellipse cx="168" cy="306" rx="78" ry="22" transform="rotate(12 168 306)" fill="url(#leafGrad)" />
+      <g transform="translate(108, 278)">
+        <circle r="74" fill="url(#rGoldRose)" stroke="#fde68a" stroke-opacity="0.4" stroke-width="1.5" />
+        <circle r="44" fill="#9f1239" opacity="0.8" />
+        <circle r="20" fill="#fff1f2" opacity="0.85" />
+      </g>
+      <g transform="translate(226, 296) scale(0.68)">
+        <circle r="62" fill="url(#rCrimson)" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Top Controls Bar -->
+  <header class="fixed top-0 inset-x-0 z-30 flex items-center justify-between px-4 sm:px-7 py-3.5 bg-black/25 backdrop-blur-md border-b border-white/10">
+      <!-- Ambient Sound Toggle & Romantic Engine Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 bg-white/10 rounded-full px-2 py-1 border border-white/20">
+        <button id="audio-btn" type="button" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs sm:text-sm hover:bg-white/15 transition">
+          <span id="audio-icon">🔇</span>
+          <span id="audio-label">تشغيل الموسيقى</span>
+          <span id="eq-bars" class="eq-bars" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+        </button>
+
+        <button id="style-btn" type="button" title="تبديل أسلوب المقطوعة" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] bg-rose-500/20 hover:bg-rose-500/35 border border-rose-300/30 text-amber-100 transition">
+          صندوق موسيقى حالم
+        </button>
+
+        <label class="hidden sm:flex items-center px-1" title="مستوى الصوت">
+          <input id="audio-volume" type="range" min="0" max="100" value="65" class="audio-slider" aria-label="مستوى الصوت" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Message -->
+  <div id="toast" class="toast-msg glass-card px-5 py-2.5 text-sm text-amber-100 border border-amber-300/40"></div>
+
+  <!-- Main Multi-Scene Viewport -->
+  <main id="viewport" class="scenes-viewport">
+
+    <!-- SCENE 1: Envelope & Opening -->
+    <section id="scene-0" class="scene active" aria-label="الافتتاح والظرف">
+      <div class="max-w-xl w-full text-center space-y-7">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/20 border border-rose-300/35 text-amber-200 text-xs sm:text-sm">
+          <span>✨</span>
+          <span>أول معايدة لعام 2027</span>
+          <span>🌹</span>
+        </div>
+
+        <h1 class="font-ruqaa text-4xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-l from-amber-200 via-rose-200 to-pink-300 drop-shadow">
+          يا أجمل ما في السنة .. نور
+        </h1>
+
+        <p class="text-rose-100/85 text-base sm:text-lg max-w-md mx-auto leading-relaxed">
+          مخبّأ جوّا هالظرف حكاية حب ووعود ودعوات من قلب أيهم، مع باقة ورد ما بتخلص.
+        </p>
+
+        <!-- Interactive Velvet & Gold Envelope -->
+        <div id="open-envelope" class="envelope-wrap mx-auto" role="button" tabindex="0" aria-label="افتحي رسالتي يا نور">
+          <div class="glass-card relative p-6 sm:p-8 border-amber-200/35 overflow-hidden">
+            <!-- Decorative Envelope Flap -->
+            <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-rose-900/90 to-rose-700/70 border-b border-amber-300/30"
+                 style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+
+            <div class="relative pt-14 pb-4 flex flex-col items-center gap-4">
+              <div class="wax-seal w-16 h-16 rounded-full bg-gradient-to-br from-rose-500 via-rose-700 to-amber-500 flex items-center justify-center border-2 border-amber-200/70 text-2xl">
+                💌
+              </div>
+              <div class="font-serif-ar text-xl sm:text-2xl text-amber-100">
+                إلى حبيبتي نور — من أيهم
+              </div>
+              <div class="text-xs text-rose-200/75">
+                اضغطي على الظرف أو الزر بالأسفل لفتح الرسالة
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-open-letter" type="button" class="btn-royal inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-base sm:text-lg font-bold text-white">
+          <span>افتحي رسالتي يا نور</span>
+          <span>🌹</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 2: Full Unedited Letter -->
+    <section id="scene-1" class="scene" aria-label="رسالة أيهم">
+      <div class="max-w-3xl w-full glass-card p-6 sm:p-10 relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-rose-200/20">
+          <div>
+            <span class="text-xs text-amber-300/90">رسالة خاصة جداً</span>
+            <h2 class="font-ruqaa text-2xl sm:text-4xl text-rose-100">رسالة أيهم إلى نور</h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-reading-mode" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/20 transition">
+              وضع قراءة مريح
+            </button>
+            <button id="btn-send-heart" type="button" class="btn-royal px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white">
+              أرسلي قلبك 💖
+            </button>
+          </div>
+        </div>
+
+        <!-- Exact Unedited User Message -->
+        <article id="letter-body" class="font-serif-ar text-xl sm:text-2xl leading-[2.15] text-rose-50 space-y-4">
+          <p class="letter-line revealed">
+            حبيبتي نور احب اكون اول شخص يعايدك بمناسبة العام الجديد و اقلك كل عام وانت بخير يعيوني و كل عام وانتي اجمل ما في السنة كل عام وعسى ايامك كلها فرح و خير و حب و توفيق و سعادة يارب ,
+          </p>
+          <p class="letter-line revealed">
+            اتمنى تكون سنة مليانة بحبنا و فرحتنا و لحظاتنا الحلوة مثل عيونك الحلوات ,
+          </p>
+          <p class="letter-line revealed">
+            نور انتي مش بنت بحياتي وبس انت هدية من ربنا يعيوني و بعمري ما شفت السعادة و الحب غير معك و صدقا قربك بحسسني بالحب و الطمأنينة ,
+          </p>
+          <p class="letter-line revealed">
+            اوعدك يا قلب أيهم الا اخليلك اياها سنة مستحيل تنسيها و اعيشك فيها احلى ايام عمرك و انسيكي كل الي راح قبلها و احبك حببببببب ما عمره بني ادم حبه لحدا ,
+          </p>
+          <p class="letter-line revealed text-amber-200 font-bold">
+            ربي لا يحرمني منك يعيوني و يديمنا لبعض لاخر لحظة من العمر و يجعلها سنة توفيق النا مع بعض ونقوي فيها الي بينا و ان شاء بعدها نقدر نكمل مشوارنا و نختم عمرنا لبعض
+          </p>
+        </article>
+
+        <div class="mt-8 pt-5 border-t border-rose-200/20 flex flex-wrap items-center justify-between gap-4">
+          <div class="font-ruqaa text-2xl text-amber-300">إلى الأبد .. أيهم 🌹</div>
+          <button type="button" data-go="2" class="px-6 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-sm font-semibold transition">
+            اكتشفي وعود العام الجديد ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: Vows of 2027 -->
+    <section id="scene-2" class="scene" aria-label="وعود العام الجديد">
+      <div class="max-w-5xl w-full space-y-6">
+        <div class="text-center space-y-2">
+          <span class="text-xs sm:text-sm text-amber-300">عهد ووفاء</span>
+          <h2 class="font-ruqaa text-3xl sm:text-5xl text-rose-100">وعود أيهم لنور في 2027</h2>
+          <p class="text-rose-200/80 text-sm sm:text-base">اضغطي على أي بطاقة لتنثر الورود وتضيء العهد</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+          <div class="vow-card p-6 cursor-pointer" data-vow="نور مش بنت وبس، نور هدية من ربنا يعيوني 🤲🌹">
+            <div class="text-3xl mb-3">🎁</div>
+            <h3 class="font-serif-ar text-2xl text-amber-200 mb-2">هدية من ربنا</h3>
+            <p class="text-rose-100/85 leading-relaxed">
+              انتي مش بنت بحياتي وبس؛ انتي هدية من ربنا يعيوني، ومعك شفت السعادة والحب والطمأنينة.
+            </p>
+          </div>
+
+          <div class="vow-card p-6 cursor-pointer" data-vow="سنة 2027 رح تكون سنة مستحيل تنسيها يا قلب أيهم ✨">
+            <div class="text-3xl mb-3">👑</div>
+            <h3 class="font-serif-ar text-2xl text-rose-200 mb-2">سنة مستحيل تنسيها</h3>
+            <p class="text-rose-100/85 leading-relaxed">
+              أوعدك أعيشك فيها أحلى أيام عمرك، وأنسيكي كل اللي راح قبلها، وتكون مليانة بلحظاتنا الحلوة.
+            </p>
+          </div>
+
+          <div class="vow-card p-6 cursor-pointer" data-vow="أحبك حببببببب ما عمره بني آدم حبه لحدا 💖">
+            <div class="text-3xl mb-3">❤️‍🔥</div>
+            <h3 class="font-serif-ar text-2xl text-pink-200 mb-2">حب ما عمره بني آدم حبه</h3>
+            <p class="text-rose-100/85 leading-relaxed">
+              حب يتجاوز حدود الكلام، يبدأ من عيونك الحلوات ويكبر كل يوم في قلب أيهم.
+            </p>
+          </div>
+
+          <div class="vow-card p-6 cursor-pointer" data-vow="ربي يديمنا لبعض ونكمل مشوارنا ونختم عمرنا لبعض 💍🌹">
+            <div class="text-3xl mb-3">🕊️</div>
+            <h3 class="font-serif-ar text-2xl text-amber-200 mb-2">نكمل مشوارنا ونختم عمرنا لبعض</h3>
+            <p class="text-rose-100/85 leading-relaxed">
+              سنة توفيق إلنا مع بعض، نقوّي فيها اللي بينا، وإن شاء الله بعدها نكمل مشوارنا لآخر لحظة.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex justify-center pt-2">
+          <button type="button" data-go="3" class="btn-royal px-7 py-3 rounded-full text-sm sm:text-base font-bold text-white">
+            ادخلي حديقة نور التفاعلية 🌺
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: Interactive Rose Garden -->
+    <section id="scene-3" class="scene" aria-label="حديقة نور التفاعلية">
+      <div class="max-w-4xl w-full glass-card p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-ruqaa text-2xl sm:text-4xl text-amber-200">حديقة نور التفاعلية</h2>
+            <p class="text-xs sm:text-sm text-rose-100/80">انقري أو المسِ المساحة لزرع ورود كبيرة متوهجة وهالات ذهبية</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-bloom-bouquet" type="button" class="btn-royal px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white">
+              ازرعي باقة كاملة 💐
+            </button>
+            <button id="btn-clear-garden" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm bg-white/10 hover:bg-white/20 border border-white/20 transition">
+              تجديد الحديقة
+            </button>
+          </div>
+        </div>
+
+        <canvas id="garden-canvas"></canvas>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-rose-200/85">
+          <div>عدد الورود المزروعة لنور: <span id="rose-count" class="text-amber-300 font-bold">0</span></div>
+          <button type="button" data-go="4" class="px-5 py-2 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-200 font-semibold transition">
+            احتفال العام الجديد 2027 🎆
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: New Year 2027 Finale -->
+    <section id="scene-4" class="scene" aria-label="الختام والعد التنازلي">
+      <div class="max-w-2xl w-full glass-card p-7 sm:p-11 text-center space-y-6">
+        <div class="text-5xl sm:text-6xl">🎆🌹✨</div>
+        <h2 class="font-ruqaa text-4xl sm:text-6xl text-amber-200">كل عام وانتي بخير يا نور</h2>
+        <p class="font-serif-ar text-xl sm:text-2xl text-rose-100 leading-relaxed">
+          سنة 2027 بدأت بأجمل دعوة: ربي لا يحرمني منك يعيوني، ويديمنا لبعض لآخر لحظة من العمر.
+        </p>
+
+        <div id="countdown-box" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto pt-2">
+          <div class="bg-white/10 border border-amber-200/25 rounded-2xl p-3">
+            <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-amber-300">00</div>
+            <div class="text-[11px] text-rose-200/80">يوم</div>
+          </div>
+          <div class="bg-white/10 border border-amber-200/25 rounded-2xl p-3">
+            <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-rose-300">00</div>
+            <div class="text-[11px] text-rose-200/80">ساعة</div>
+          </div>
+          <div class="bg-white/10 border border-amber-200/25 rounded-2xl p-3">
+            <div id="cd-mins" class="text-2xl sm:text-3xl font-extrabold text-pink-300">00</div>
+            <div class="text-[11px] text-rose-200/80">دقيقة</div>
+          </div>
+          <div class="bg-white/10 border border-amber-200/25 rounded-2xl p-3">
+            <div id="cd-secs" class="text-2xl sm:text-3xl font-extrabold text-amber-200">00</div>
+            <div class="text-[11px] text-rose-200/80">ثانية</div>
+          </div>
+        </div>
+
+        <div class="font-ruqaa text-3xl text-rose-200 pt-2">
+          أيهم ❤️ نور
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="btn-fireworks" type="button" class="btn-royal px-6 py-3 rounded-full text-sm sm:text-base font-bold text-white">
+            أطلقي ألعاباً نارية ذهبية 🎇
+          </button>
+          <button type="button" data-go="0" class="px-5 py-3 rounded-full text-sm bg-white/10 hover:bg-white/20 border border-white/20 transition">
+            إعادة التجربة من البداية
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Scene Navigation -->
+  <nav aria-label="التنقل بين المشاهد" class="fixed bottom-4 inset-x-0 z-30 flex items-center justify-center gap-3 px-4">
+    <button id="prev-scene" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/20 transition">
+      السابق
+    </button>
+
+    <div id="nav-dots" class="flex items-center gap-2 bg-black/40 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/15">
+      <button type="button" class="nav-dot active" data-go="0" aria-label="المشهد 1"></button>
+      <button type="button" class="nav-dot" data-go="1" aria-label="المشهد 2"></button>
+      <button type="button" class="nav-dot" data-go="2" aria-label="المشهد 3"></button>
+      <button type="button" class="nav-dot" data-go="3" aria-label="المشهد 4"></button>
+      <button type="button" class="nav-dot" data-go="4" aria-label="المشهد 5"></button>
+    </div>
+
+    <button id="next-scene" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/20 transition">
+      التالي
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // ---------------- State ----------------
+      const TOTAL_SCENES = 5;
+      let currentScene = 0;
+      let readingMode = false;
+
+      // Romantic Multi-Layered Audio Engine State
+      const romanticEngine = {
+        ctx: null,
+        masterGain: null,
+        padGain: null,
+        musicBoxGain: null,
+        harpGain: null,
+        filterLfo: null,
+        padOscs: [],
+        playing: false,
+        mode: "musicbox", // "musicbox" | "oriental"
+        volume: 0.65,
+        step: 0,
+        chordIndex: 0,
+        timer: null
+      };
+
+      const scenes = Array.from(document.querySelectorAll(".scene"));
+      const dots = Array.from(document.querySelectorAll(".nav-dot"));
+      const toastEl = document.getElementById("toast");
+      let toastTimeout = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toastEl.classList.remove("show"), 3200);
+      }
+
+      // ---------------- Scene Navigation ----------------
+      function goToScene(index) {
+        const next = ((index % TOTAL_SCENES) + TOTAL_SCENES) % TOTAL_SCENES;
+        currentScene = next;
+
+        scenes.forEach((sc, i) => sc.classList.toggle("active", i === next));
+        dots.forEach((d, i) => d.classList.toggle("active", i === next));
+
+        if (next === 1) {
+          const lines = document.querySelectorAll(".letter-line");
+          lines.forEach((el, idx) => {
+            el.classList.remove("revealed");
+            setTimeout(() => el.classList.add("revealed"), 180 + idx * 240);
+          });
+        }
+
+        if (next === 3) {
+          resizeGarden();
+          if (gardenRoses.length === 0) seedInitialGarden();
+        }
+
+        if (next === 4) {
+          spawnFireworkBurst(window.innerWidth * 0.5, window.innerHeight * 0.35, 55);
+        }
+      }
+
+      document.querySelectorAll("[data-go]").forEach((btn) => {
+        btn.addEventListener("click", () => goToScene(Number(btn.dataset.go)));
+      });
+
+      document.getElementById("prev-scene").addEventListener("click", () => goToScene(currentScene - 1));
+      document.getElementById("next-scene").addEventListener("click", () => goToScene(currentScene + 1));
+
+      // Keyboard navigation
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") goToScene(currentScene + 1);
+        if (e.key === "ArrowRight") goToScene(currentScene - 1);
+      });
+
+      // Touch swipe navigation
+      let touchStartX = 0;
+      const viewport = document.getElementById("viewport");
+      viewport.addEventListener("touchstart", (e) => {
+        if (e.target.id === "garden-canvas") return;
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+
+      viewport.addEventListener("touchend", (e) => {
+        if (e.target.id === "garden-canvas") return;
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 65) {
+          if (diff > 0) goToScene(currentScene + 1);
+          else goToScene(currentScene - 1);
+        }
+      }, { passive: true });
+
+      // ---------------- Theme Switcher ----------------
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const theme = btn.dataset.setTheme;
+          document.body.setAttribute("data-theme", theme);
+          document.querySelectorAll("[data-set-theme]").forEach((b) => {
+            b.classList.toggle("ring-2", b === btn);
+            b.classList.toggle("ring-amber-200/80", b === btn);
+          });
+          showToast("تم تغيير ألوان الحديقة 🌹");
+        });
+      });
+
+      // ---------------- Envelope Interactions ----------------
+      function openEnvelopeAction() {
+        spawnPetalBurst(window.innerWidth * 0.5, window.innerHeight * 0.5, 42);
+        playHarmonicPluck("envelope");
+        setTimeout(() => goToScene(1), 360);
+      }
+      document.getElementById("open-envelope").addEventListener("click", openEnvelopeAction);
+      document.getElementById("btn-open-letter").addEventListener("click", openEnvelopeAction);
+
+      // ---------------- Scene 2 Actions ----------------
+      document.getElementById("btn-reading-mode").addEventListener("click", () => {
+        readingMode = !readingMode;
+        const body = document.getElementById("letter-body");
+        body.classList.toggle("text-2xl", readingMode);
+        body.classList.toggle("sm:text-3xl", readingMode);
+        showToast(readingMode ? "تم تفعيل خط القراءة الكبير" : "تم استعادة الحجم الافتراضي");
+      });
+
+      document.getElementById("btn-send-heart").addEventListener("click", () => {
+        spawnPetalBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 50);
+        playHarmonicPluck("heart");
+        showToast("وصل قلبك إلى أيهم 💖🌹");
+      });
+
+      // ---------------- Scene 3 Vows ----------------
+      document.querySelectorAll(".vow-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const rect = card.getBoundingClientRect();
+          spawnPetalBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+          playHarmonicPluck("vow");
+          showToast(card.dataset.vow);
+        });
+      });
+
+      // ---------------- Ambient FX Canvas (Petals + Sparks) ----------------
+      const fxCanvas = document.getElementById("fx-canvas");
+      const fxCtx = fxCanvas.getContext("2d");
+      let fxW = 0, fxH = 0;
+
+      function resizeFX() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        fxW = window.innerWidth;
+        fxH = window.innerHeight;
+        fxCanvas.width = fxW * dpr;
+        fxCanvas.height = fxH * dpr;
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeFX();
+      window.addEventListener("resize", resizeFX);
+
+      const petals = [];
+      const sparks = [];
+      const petalColors = ["#fb7185", "#f472b6", "#fda4af", "#e11d48", "#fde68a"];
+
+      function createPetal(x, y, burst = false) {
+        return {
+          x: x ?? Math.random() * fxW,
+          y: y ?? -20,
+          vx: burst ? (Math.random() - 0.5) * 8 : (Math.random() - 0.5) * 1.1,
+          vy: burst ? (Math.random() - 0.7) * 7 : 0.9 + Math.random() * 1.4,
+          size: 7 + Math.random() * 10,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.06,
+          color: petalColors[Math.floor(Math.random() * petalColors.length)],
+          alpha: 0.75 + Math.random() * 0.25
+        };
+      }
+
+      for (let i = 0; i < 36; i++) {
+        const p = createPetal();
+        p.y = Math.random() * fxH;
+        petals.push(p);
+      }
+
+      function spawnPetalBurst(x, y, count = 30) {
+        for (let i = 0; i < count; i++) petals.push(createPetal(x, y, true));
+      }
+
+      function spawnFireworkBurst(x, y, count = 45) {
+        const palette = ["#fbbf24", "#f472b6", "#fb7185", "#fef08a", "#fff1f2"];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = 2.2 + Math.random() * 5.2;
+          sparks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.014 + Math.random() * 0.016,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            r: 2 + Math.random() * 3
+          });
+        }
+      }
+
+      document.getElementById("btn-fireworks").addEventListener("click", () => {
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => {
+            spawnFireworkBurst(
+              fxW * (0.2 + Math.random() * 0.6),
+              fxH * (0.18 + Math.random() * 0.35),
+              48
+            );
+            playHarmonicPluck("firework");
+          }, i * 240);
+        }
+        showToast("كل عام وانتي بخير يا نور 🎆🌹");
+      });
+
+      function animateFX() {
+        fxCtx.clearRect(0, 0, fxW, fxH);
+
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.x += p.vx + Math.sin(p.rot) * 0.45;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.vx *= 0.985;
+          p.vy = Math.max(p.vy * 0.99, 0.85);
+
+          fxCtx.save();
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rot);
+          fxCtx.globalAlpha = p.alpha;
+          fxCtx.fillStyle = p.color;
+          fxCtx.beginPath();
+          fxCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+
+          if (p.y > fxH + 35 || p.x < -60 || p.x > fxW + 60) {
+            if (petals.length > 55) petals.splice(i, 1);
+            else {
+              petals[i] = createPetal();
+            }
+          }
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.06;
+          s.life -= s.decay;
+
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(s.life, 0);
+          fxCtx.fillStyle = s.color;
+          fxCtx.shadowColor = s.color;
+          fxCtx.shadowBlur = 10;
+          fxCtx.beginPath();
+          fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+
+          if (s.life <= 0) sparks.splice(i, 1);
+        }
+
+        requestAnimationFrame(animateFX);
+      }
+      requestAnimationFrame(animateFX);
+
+      // ---------------- Scene 4 Interactive Garden Canvas ----------------
+      const gardenCanvas = document.getElementById("garden-canvas");
+      const gCtx = gardenCanvas.getContext("2d");
+      const roseCountEl = document.getElementById("rose-count");
+      let gardenRoses = [];
+      let gW = 0, gH = 0;
+
+      function resizeGarden() {
+        const rect = gardenCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        gW = rect.width;
+        gH = rect.height;
+        gardenCanvas.width = gW * dpr;
+        gardenCanvas.height = gH * dpr;
+        gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      const roseThemes = [
+        ["#881337", "#e11d48", "#fda4af", "#fbbf24"],
+        ["#581c87", "#c026d3", "#f5d0fe", "#fde047"],
+        ["#9d174d", "#ec4899", "#fbcfe8", "#fef08a"],
+        ["#9f1239", "#f43f5e", "#ffe4e6", "#f59e0b"]
+      ];
+
+      function addGardenRose(x, y, maxR) {
+        const palette = roseThemes[Math.floor(Math.random() * roseThemes.length)];
+        gardenRoses.push({
+          x,
+          y,
+          r: 6,
+          maxR: maxR || (36 + Math.random() * 34),
+          palette,
+          rot: Math.random() * Math.PI * 2,
+          pulse: Math.random() * Math.PI * 2
+        });
+        roseCountEl.textContent = gardenRoses.length;
+        playHarmonicPluck("rose");
+      }
+
+      function seedInitialGarden() {
+        if (!gW || !gH) resizeGarden();
+        gardenRoses = [];
+        const spots = [
+          [gW * 0.25, gH * 0.45, 48],
+          [gW * 0.5, gH * 0.35, 58],
+          [gW * 0.75, gH * 0.52, 50],
+          [gW * 0.38, gH * 0.72, 42],
+          [gW * 0.64, gH * 0.74, 44]
+        ];
+        spots.forEach(([x, y, r]) => addGardenRose(x, y, r));
+      }
+
+      function drawRose(ctx, rose) {
+        const pulseR = rose.r + Math.sin(rose.pulse) * 2.5;
+        const [cDeep, cMid, cLight, cCore] = rose.palette;
+
+        ctx.save();
+        ctx.translate(rose.x, rose.y);
+        ctx.rotate(rose.rot);
+
+        // Soft outer aura
+        const aura = ctx.createRadialGradient(0, 0, pulseR * 0.2, 0, 0, pulseR * 1.45);
+        aura.addColorStop(0, cLight + "55");
+        aura.addColorStop(1, "transparent");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(0, 0, pulseR * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Layered petals
+        const layers = [
+          { count: 7, radius: pulseR, color: cDeep },
+          { count: 6, radius: pulseR * 0.72, color: cMid },
+          { count: 5, radius: pulseR * 0.46, color: cLight }
+        ];
+
+        layers.forEach((layer, lIdx) => {
+          for (let i = 0; i < layer.count; i++) {
+            const angle = (Math.PI * 2 * i) / layer.count + lIdx * 0.45;
+            const px = Math.cos(angle) * layer.radius * 0.45;
+            const py = Math.sin(angle) * layer.radius * 0.45;
+            ctx.fillStyle = layer.color;
+            ctx.beginPath();
+            ctx.ellipse(px, py, layer.radius * 0.52, layer.radius * 0.34, angle, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        // Golden center
+        ctx.fillStyle = cCore;
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(3, pulseR * 0.16), 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function animateGarden() {
+        if (currentScene === 3 && gW && gH) {
+          gCtx.clearRect(0, 0, gW, gH);
+          gardenRoses.forEach((rose) => {
+            rose.r += (rose.maxR - rose.r) * 0.08;
+            rose.pulse += 0.04;
+            drawRose(gCtx, rose);
+          });
+        }
+        requestAnimationFrame(animateGarden);
+      }
+      requestAnimationFrame(animateGarden);
+
+      function plantFromEvent(e) {
+        const rect = gardenCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        addGardenRose(x, y);
+        spawnPetalBurst(clientX, clientY, 16);
+      }
+
+      gardenCanvas.addEventListener("click", plantFromEvent);
+      gardenCanvas.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        plantFromEvent(e);
+      }, { passive: false });
+
+      document.getElementById("btn-bloom-bouquet").addEventListener("click", () => {
+        if (!gW || !gH) resizeGarden();
+        for (let i = 0; i < 8; i++) {
+          setTimeout(() => {
+            const x = gW * (0.14 + Math.random() * 0.72);
+            const y = gH * (0.18 + Math.random() * 0.64);
+            addGardenRose(x, y, 42 + Math.random() * 28);
+          }, i * 110);
+        }
+        showToast("باقة ورد كاملة لنور 💐🌹");
+      });
+
+      document.getElementById("btn-clear-garden").addEventListener("click", () => {
+        seedInitialGarden();
+        showToast("تم تجديد حديقة نور ✨");
+      });
+
+      window.addEventListener("resize", () => {
+        if (currentScene === 3) resizeGarden();
+      });
+
+      // ---------------- Lush Romantic Web Audio Engine ----------------
+      const CHORDS_MUSICBOX = [
+        [174.61, 220.0, 261.63, 329.63], // Fmaj7
+        [164.81, 196.0, 246.94, 392.0],  // Em7
+        [146.83, 220.0, 261.63, 329.63], // Dm9
+        [130.81, 196.0, 246.94, 329.63]  // Cmaj7
+      ];
+
+      // Hijaz / dreamy Arabic-friendly romantic scale frequencies
+      const ORIENTAL_MOTIF = [293.66, 311.13, 392.0, 440.0, 466.16, 587.33, 523.25, 440.0];
+
+      function ensureAudioEngine() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!romanticEngine.ctx) {
+          const ctx = new AudioContext();
+          const masterGain = ctx.createGain();
+          masterGain.gain.value = romanticEngine.volume * 0.45;
+          masterGain.connect(ctx.destination);
+
+          // Lush ambient string/pad bus with slow LFO low-pass filter
+          const padFilter = ctx.createBiquadFilter();
+          padFilter.type = "lowpass";
+          padFilter.frequency.value = 680;
+          padFilter.Q.value = 0.8;
+
+          const padGain = ctx.createGain();
+          padGain.gain.value = 0.22;
+
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.value = 0.11;
+          lfoGain.gain.value = 260;
+          lfo.connect(lfoGain);
+          lfoGain.connect(padFilter.frequency);
+          lfo.start();
+
+          padFilter.connect(padGain);
+          padGain.connect(masterGain);
+
+          // Music-box / Rhodes bus
+          const musicBoxGain = ctx.createGain();
+          musicBoxGain.gain.value = 0.36;
+          musicBoxGain.connect(masterGain);
+
+          // Delicate harp/bell harmonics bus
+          const harpGain = ctx.createGain();
+          harpGain.gain.value = 0.32;
+          harpGain.connect(masterGain);
+
+          romanticEngine.ctx = ctx;
+          romanticEngine.masterGain = masterGain;
+          romanticEngine.padFilter = padFilter;
+          romanticEngine.padGain = padGain;
+          romanticEngine.musicBoxGain = musicBoxGain;
+          romanticEngine.harpGain = harpGain;
+          romanticEngine.filterLfo = lfo;
+        }
+        if (romanticEngine.ctx.state === "suspended") {
+          romanticEngine.ctx.resume();
+        }
+      }
+
+      function triggerPadChord(freqs) {
+        if (!romanticEngine.playing || !romanticEngine.ctx) return;
+        const ctx = romanticEngine.ctx;
+        const now = ctx.currentTime;
+
+        // Fade out previous pad voices gently
+        romanticEngine.padOscs.forEach(({ osc, gain }) => {
+          try {
+            gain.gain.cancelScheduledValues(now);
+            gain.gain.setTargetAtTime(0.0001, now, 0.45);
+            osc.stop(now + 2.2);
+          } catch (_) {}
+        });
+        romanticEngine.padOscs = [];
+
+        freqs.slice(0, 3).forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq * 0.5, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.14, now + 1.4);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 5.8);
+          osc.connect(gain);
+          gain.connect(romanticEngine.padFilter);
+          osc.start(now);
+          romanticEngine.padOscs.push({ osc, gain });
+        });
+      }
+
+      function triggerMusicBoxNote(freq, duration = 1.6, shimmer = false) {
+        if (!romanticEngine.playing || !romanticEngine.ctx) return;
+        const ctx = romanticEngine.ctx;
+        const now = ctx.currentTime;
+
+        // Warm Rhodes/Celesta fundamental
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+        osc.connect(gain);
+        gain.connect(romanticEngine.musicBoxGain);
+        osc.start(now);
+        osc.stop(now + duration + 0.08);
+
+        // Optional octave shimmer
+        if (shimmer) {
+          const over = ctx.createOscillator();
+          const overGain = ctx.createGain();
+          over.type = "triangle";
+          over.frequency.setValueAtTime(freq * 2, now);
+          overGain.gain.setValueAtTime(0.0001, now);
+          overGain.gain.linearRampToValueAtTime(0.055, now + 0.03);
+          overGain.gain.exponentialRampToValueAtTime(0.0005, now + duration * 0.7);
+          over.connect(overGain);
+          overGain.connect(romanticEngine.musicBoxGain);
+          over.start(now);
+          over.stop(now + duration + 0.05);
+        }
+      }
+
+      function playHarmonicPluck(context = "rose") {
+        if (!romanticEngine.playing || !romanticEngine.ctx) return;
+        const scales = {
+          envelope: [523.25, 659.25, 783.99],
+          heart: [587.33, 783.99, 987.77],
+          vow: [440.0, 659.25, 880.0],
+          rose: [523.25, 587.33, 659.25, 783.99, 880.0],
+          firework: [659.25, 880.0, 1046.5]
+        };
+        const notes = scales[context] || scales.rose;
+        const ctx = romanticEngine.ctx;
+        const now = ctx.currentTime;
+
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = now + i * 0.075;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(0.11 / (i + 1), start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0005, start + 1.15);
+          osc.connect(gain);
+          gain.connect(romanticEngine.harpGain);
+          osc.start(start);
+          osc.stop(start + 1.25);
+        });
+      }
+
+      function stepRomanticSequence() {
+        if (!romanticEngine.playing) return;
+        const chordIdx = romanticEngine.chordIndex % CHORDS_MUSICBOX.length;
+        const chord = CHORDS_MUSICBOX[chordIdx];
+
+        if (romanticEngine.step % 8 === 0) {
+          triggerPadChord(chord);
+        }
+
+        if (romanticEngine.mode === "musicbox") {
+          const note = chord[romanticEngine.step % chord.length] * (romanticEngine.step % 16 >= 8 ? 2 : 1);
+          triggerMusicBoxNote(note, 1.8, romanticEngine.step % 4 === 0);
+        } else {
+          // Soft oud/qanun-inspired plucked motif
+          const note = ORIENTAL_MOTIF[(romanticEngine.step + chordIdx * 2) % ORIENTAL_MOTIF.length];
+          triggerMusicBoxNote(note, 1.25, romanticEngine.step % 3 === 0);
+          if (romanticEngine.step % 4 === 0) {
+            triggerMusicBoxNote(chord[0], 2.1, false);
+          }
+        }
+
+        romanticEngine.step += 1;
+        if (romanticEngine.step % 8 === 0) {
+          romanticEngine.chordIndex += 1;
+        }
+      }
+
+      const audioBtn = document.getElementById("audio-btn");
+      const styleBtn = document.getElementById("style-btn");
+      const volumeSlider = document.getElementById("audio-volume");
+      const eqBars = document.getElementById("eq-bars");
+
+      function syncAudioUI() {
+        document.getElementById("audio-icon").textContent = romanticEngine.playing ? "🎶" : "🔇";
+        document.getElementById("audio-label").textContent = romanticEngine.playing ? "تعمل الآن" : "تشغيل الموسيقى";
+        eqBars.classList.toggle("playing", romanticEngine.playing);
+        styleBtn.textContent = romanticEngine.mode === "musicbox" ? "صندوق موسيقى حالم" : "مقطوعة شرقية ناعمة";
+      }
+
+      audioBtn.addEventListener("click", () => {
+        if (!romanticEngine.playing) {
+          ensureAudioEngine();
+          romanticEngine.playing = true;
+          romanticEngine.step = 0;
+          syncAudioUI();
+          stepRomanticSequence();
+          romanticEngine.timer = setInterval(stepRomanticSequence, 560);
+          showToast("تم تشغيل الموسيقى الرومانسية لنور 🎶🌹");
+        } else {
+          romanticEngine.playing = false;
+          clearInterval(romanticEngine.timer);
+          syncAudioUI();
+        }
+      });
+
+      styleBtn.addEventListener("click", () => {
+        romanticEngine.mode = romanticEngine.mode === "musicbox" ? "oriental" : "musicbox";
+        syncAudioUI();
+        if (romanticEngine.playing) {
+          playHarmonicPluck("envelope");
+        }
+        showToast(
+          romanticEngine.mode === "musicbox"
+            ? "تم التبديل إلى صندوق موسيقى حالم ✨"
+            : "تم التبديل إلى مقطوعة شرقية ناعمة 🎶"
+        );
+      });
+
+      volumeSlider.addEventListener("input", (e) => {
+        romanticEngine.volume = Number(e.target.value) / 100;
+        if (romanticEngine.masterGain && romanticEngine.ctx) {
+          romanticEngine.masterGain.gain.setTargetAtTime(
+            romanticEngine.volume * 0.45,
+            romanticEngine.ctx.currentTime,
+            0.05
+          );
+        }
+      });
+
+      // ---------------- Countdown to 2028 (or next New Year) ----------------
+      function updateCountdown() {
+        const now = new Date();
+        const nextYear = now.getFullYear() < 2027 ? 2027 : now.getFullYear() + 1;
+        const target = new Date(nextYear, 0, 1, 0, 0, 0);
+        const diff = Math.max(target - now, 0);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+        document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
